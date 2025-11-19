@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rah-e-Haq — Preview</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<style>
+  :root{
+    --green:#0f766e;
+    --gold:#d4af37;
+    --light:#f7f7f5;
+    --card:#ffffffcc;
+  }
+  *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+  body{margin:0;background:linear-gradient(180deg,#f0fff9 0%, #fffbef 100%);min-height:100vh;color:#113;}
+  .bg-hands{position:fixed;inset:0;z-index:-1;opacity:.35;background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b2f3d6b6d4e2c5a5c6b7f1f9d2e8c4b');background-size:cover;background-position:center;filter:contrast(.95) saturate(.9);}
+  .container{max-width:1000px;margin:36px auto;padding:24px;}
+  .card{background:var(--card);backdrop-filter:blur(6px);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(10,20,20,0.08);border:1px solid rgba(0,0,0,0.04);}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand{display:flex;gap:12px;align-items:center;}
+  .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--green),#6ee7b7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(15,118,110,0.18);}
+  h1{margin:0;font-size:20px;color:var(--green);}
+  .sub{font-size:12px;color:#6b6b6b}
+  .top-actions{display:flex;gap:10px;align-items:center;}
+  button.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;}
+  .donate{background:linear-gradient(90deg,var(--gold),#f59e0b);color:#112;}
+  .collab{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#113;}
+  main{margin-top:18px;display:grid;grid-template-columns:1fr 420px;gap:18px;}
+  /* Login area */
+  .login-panel{padding:18px;border-radius:12px;}
+  label{display:block;font-size:13px;color:#354; margin-bottom:6px}
+  select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;outline:none;}
+  .row{display:flex;gap:10px}
+  .muted{font-size:12px;color:#666;margin-top:6px}
+  .links{font-size:13px;color:var(--green);cursor:pointer;text-decoration:underline}
+  .hidden{display:none}
+  .small{font-size:13px}
+  .center{display:flex;align-items:center;gap:10px}
+  .hold-btn{padding:10px 12px;border-radius:8px;border:1px dashed #ccc;cursor:pointer;user-select:none;}
+  .verified{background:var(--green);color:white;border:0}
+  /* Dashboard cards */
+  .side{display:flex;flex-direction:column;gap:12px;}
+  .section{padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:#fff;}
+  details summary{cursor:pointer;font-weight:600}
+  ul{margin:0;padding-left:18px}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;z-index:70}
+  .modal{width:100%;max-width:520px;background:white;border-radius:12px;padding:18px;}
+  .close-x{background:#f3f3f3;border-radius:8px;padding:4px 8px;border:0;cursor:pointer}
+  footer{margin-top:26px;text-align:center;font-size:13px;color:#666}
+  @media(max-width:980px){
+    main{grid-template-columns:1fr; }
+    .side{order:2}
+  }
+</style>
+</head>
+<body>
+<div class="bg-hands" aria-hidden="true"></div>
+<div class="container">
+  <div class="card">
+    <header>
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div>
+          <h1>Rah-e-Haq</h1>
+          <div class="sub">Community • Compassion • Care</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn donate" id="donateBtn">Donate Now</button>
+        <button class="btn collab" id="collabToggle">Want to collaborate?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="login-panel">
+        <h2 style="margin:0;color:var(--green)">Login</h2>
+        <p class="muted">Choose your role and sign in. (default: <strong>shehroz / 123</strong>)</p>
+
+        <div style="margin-top:12px" id="roleArea">
+          <label for="roleSelect">Select role</label>
+          <select id="roleSelect" aria-label="role">
+            <option value="">-- Choose --</option>
+            <option value="Founder">Founder</option>
+            <option value="CoFounder">Co founder</option>
+            <option value="TeamMember">Team Member</option>
+            <option value="Volunteer">Volunteer</option>
+          </select>
+        </div>
+
+        <form id="loginForm" class="hidden" style="margin-top:12px">
+          <label>Username</label>
+          <input id="loginUser" autocomplete="username" />
+          <label style="margin-top:8px">Password</label>
+          <input id="loginPass" type="password" autocomplete="current-password" />
+          <div style="margin-top:12px" class="row">
+            <button class="btn" style="background:var(--green);color:white;border:0" type="submit">Login</button>
+            <button class="btn" type="button" id="showSignup">Not a member yet? Sign up</button>
+          </div>
+          <div class="muted">Tip: Use default credentials to access dashboard for preview.</div>
+        </form>
+
+        <div id="signupPanel" class="hidden" style="margin-top:12px">
+          <h3 style="margin:0;color:var(--green)">Sign up</h3>
+          <form id="signupForm" style="margin-top:8px">
+            <label>Email</label>
+            <input id="suEmail" type="email" required />
+            <label style="margin-top:8px">Set password</label>
+            <input id="suPass" type="password" required />
+            <label style="margin-top:8px">Confirm password</label>
+            <input id="suConfirm" type="password" required />
+            <div style="margin-top:10px">
+              <div class="small">Are you a robot? Hold the button for 3 seconds to verify</div>
+              <div style="margin-top:8px" class="center">
+                <div id="holdButton" class="hold-btn">Hold for 3s</div>
+                <div id="holdStatus" class="small">Not verified</div>
+              </div>
+            </div>
+            <div style="margin-top:12px" class="row">
+              <button class="btn" style="background:var(--gold);border:0" type="submit">Create account</button>
+              <button class="btn" type="button" id="cancelSignup">Back to login</button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+
+      <aside class="side">
+        <div class="section">
+          <h3 style="margin:0;color:var(--green)">About Us</h3>
+          <p class="muted" style="margin-top:10px">Rah-e-Haq started in March 2023. Since then we've fed <strong>700+ families</strong>, run Ramadan food drives, visited orphanages and old age homes, and organized community support events.</p>
+          <div style="margin-top:8px">
+            <strong>Mission</strong>
+            <div class="small">Compassionate relief & volunteer-driven sustainable support.</div>
+            <strong style="margin-top:8px;display:block">Vision</strong>
+            <div class="small">A community where no family sleeps hungry and volunteers build change.</div>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:10px">
+          <h3 style="margin:0;color:var(--green)">Projects</h3>
+          <ul style="margin-top:8px">
+            <li><strong>Bint-e-Fatima</strong> — Old age home visits, care packages & small events.</li>
+            <li><strong>Orphanage visits</strong> — Iftar and gift distributions.</li>
+            <li><strong>Ramadan drives</strong> — Community food packages during Ramadan.</li>
+          </ul>
+        </div>
+
+        <div class="section" style="margin-top:10px">
+          <h3 style="margin:0;color:var(--green)">Team Members</h3>
+          <div style="margin-top:8px">
+            <details><summary>Shehroz Amin — Founder</summary><div class="small">As founder, I lead Rah-e-Haq's vision and operations to feed communities and run welfare events.</div></details>
+            <details><summary>Reyan Babar — Co-Founder</summary><div class="small">Focus on partnerships, logistics & volunteer coordination.</div></details>
+            <details><summary>Neha Amin — Social Media Manager</summary><div class="small">Handles communications and campaigns.</div></details>
+            <details><summary>Abdullah Babar — Operations Lead</summary><div class="small">Manages field ops and distribution.</div></details>
+            <details><summary>Shawaiz — Volunteer Coordinator</summary><div class="small">Coordinates volunteer rosters and training.</div></details>
+            <details><summary>Ibrahim Azim — Finance & Compliance</summary><div class="small">Oversees donations and receipts.</div></details>
+            <details><summary>Sarib Azim — Logistics</summary><div class="small">Transportation and inventory.</div></details>
+            <details><summary>Hannan — Programs Manager</summary><div class="small">Designs community programs.</div></details>
+            <details><summary>Sher Ali — Field Supervisor</summary><div class="small">Supervises field distribution.</div></details>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:10px">
+          <h3 style="margin:0;color:var(--green)">Feedback</h3>
+          <textarea id="feedbackBox" rows="4" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #eee"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" style="background:var(--gold);border:0" id="submitFeedback">Submit</button>
+            <button class="btn" id="clearFeedback">Clear</button>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      Preview site — this is a local demo. Use the donate button to see payment options modal. Login with <strong>shehroz / 123</strong> to access dashboard preview.
+    </footer>
+  </div>
+</div>
+
+<!-- Donate Modal -->
+<div id="donateModal" class="modal-backdrop hidden" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h3 id="donateTitle" style="margin:0;color:var(--green)">Donate to Rah-e-Haq</h3>
+        <div class="small muted">Choose a method and recipient</div>
+      </div>
+      <button class="close-x" id="closeDonate">X</button>
+    </div>
+    <div style="margin-top:12px">
+      <div style="display:grid;gap:10px">
+        <label>Easypaisa</label>
+        <select class="paySelect" data-method="Easypaisa">
+          <option value="">-- select recipient --</option>
+          <option>Send to Syed Shehroz Amin</option>
+          <option>Send to Reyan Babar</option>
+        </select>
+
+        <label>JazzCash</label>
+        <select class="paySelect" data-method="JazzCash">
+          <option value="">-- select recipient --</option>
+          <option>Send to Syed Shehroz Amin</option>
+          <option>Send to Reyan Babar</option>
+        </select>
+
+        <label>Bank Transfer</label>
+        <select class="paySelect" data-method="Bank Transfer">
+          <option value="">-- select recipient --</option>
+          <option>Send to Rah-e-Haq Account</option>
+          <option>Send to Syed Shehroz Amin</option>
+        </select>
+
+        <label>SadaPay</label>
+        <select class="paySelect" data-method="SadaPay">
+          <option value="">-- select recipient --</option>
+          <option>Send to Syed Shehroz Amin</option>
+          <option>Send to Reyan Babar</option>
+        </select>
+
+        <label>NayaPay</label>
+        <select class="paySelect" data-method="NayaPay">
+          <option value="">-- select recipient --</option>
+          <option>Send to Syed Shehroz Amin</option>
+          <option>Send to Reyan Babar</option>
+        </select>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn" id="cancelDonate">Cancel</button>
+        <button class="btn" style="background:var(--green);color:white;border:0" id="proceedDonate">Proceed</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Collaborate Panel -->
+<div id="collabPanel" class="modal-backdrop hidden" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h3 style="margin:0;color:var(--green)">Collaborate with Rah-e-Haq</h3>
+        <div class="small muted">Send your organization details</div>
+      </div>
+      <button class="close-x" id="closeCollab">X</button>
+    </div>
+    <form id="collabForm" style="margin-top:12px">
+      <label>Your organization name</label>
+      <input id="orgName" />
+      <label style="margin-top:8px">Instagram</label>
+      <input id="orgInsta" />
+      <label style="margin-top:8px">Email</label>
+      <input id="orgEmail" type="email" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn" type="button" id="cancelCollab">Cancel</button>
+        <button class="btn" style="background:var(--gold);border:0" type="submit">Collaborate NOW!</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Congrats / Dashboard modal -->
+<div id="dashModal" class="modal-backdrop hidden" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h3 style="margin:0;color:var(--green)" id="dashTitle">Dashboard</h3>
+        <div class="small muted" id="dashSub">Welcome</div>
+      </div>
+      <button class="close-x" id="closeDash">X</button>
+    </div>
+    <div style="margin-top:12px">
+      <h4 style="margin:0;color:var(--green)">Rah-e-Haq Dashboard</h4>
+      <p class="muted">Welcome to the preview dashboard. Below are the main sections.</p>
+
+      <div style="margin-top:12px">
+        <div style="padding:10px;border-radius:8px;border:1px solid #eee">
+          <strong>About Us</strong>
+          <p class="small">Rah-e-Haq started in March 2023. We've fed 700+ families and run multiple community programs.</p>
+        </div>
+
+        <div style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #eee">
+          <strong>Projects</strong>
+          <ul class="small">
+            <li>Bint-e-Fatima — Old age home visit.</li>
+            <li>Orphanage visits — Iftar & gifts.</li>
+            <li>Ramadan food drives.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #eee">
+          <strong>Team</strong>
+          <ul class="small">
+            <li>Shehroz Amin — Founder</li>
+            <li>Reyan Babar — Co-Founder</li>
+            <li>Neha Amin — Social Media Manager</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Elements
+  const roleSelect = document.getElementById('roleSelect');
+  const loginForm = document.getElementById('loginForm');
+  const showSignupBtn = document.getElementById('showSignup');
+  const signupPanel = document.getElementById('signupPanel');
+  const cancelSignup = document.getElementById('cancelSignup');
+  const donateBtn = document.getElementById('donateBtn');
+  const donateModal = document.getElementById('donateModal');
+  const closeDonate = document.getElementById('closeDonate');
+  const cancelDonate = document.getElementById('cancelDonate');
+  const proceedDonate = document.getElementById('proceedDonate');
+  const paySelects = document.querySelectorAll('.paySelect');
+  const collabToggle = document.getElementById('collabToggle');
+  const collabPanel = document.getElementById('collabPanel');
+  const closeCollab = document.getElementById('closeCollab');
+  const cancelCollab = document.getElementById('cancelCollab');
+  const collabForm = document.getElementById('collabForm');
+  const feedbackBox = document.getElementById('feedbackBox');
+  const submitFeedback = document.getElementById('submitFeedback');
+  const clearFeedback = document.getElementById('clearFeedback');
+  const holdButton = document.getElementById('holdButton');
+  const holdStatus = document.getElementById('holdStatus');
+  const signupForm = document.getElementById('signupForm');
+  const loginUser = document.getElementById('loginUser');
+  const loginPass = document.getElementById('loginPass');
+  const dashModal = document.getElementById('dashModal');
+  const closeDash = document.getElementById('closeDash');
+  const dashTitle = document.getElementById('dashTitle');
+  const dashSub = document.getElementById('dashSub');
+
+  // Role -> show login fields
+  roleSelect.addEventListener('change', ()=> {
+    if (roleSelect.value) loginForm.classList.remove('hidden');
+    else loginForm.classList.add('hidden');
+  });
+
+  // Show signup
+  showSignupBtn.addEventListener('click', ()=> {
+    signupPanel.classList.remove('hidden');
+    loginForm.classList.add('hidden');
+  });
+  cancelSignup.addEventListener('click', ()=> {
+    signupPanel.classList.add('hidden');
+    loginForm.classList.remove('hidden');
+  });
+
+  // Hold verification (3s)
+  let holdTimer = null;
+  let holdCount = 0;
+  let isVerified = false;
+  function startHold(){
+    holdStatus.textContent = 'Holding...';
+    holdCount = 0;
+    holdTimer = setInterval(()=>{
+      holdCount += 100;
+      if (holdCount >= 3000){
+        clearInterval(holdTimer);
+        isVerified = true;
+        holdButton.classList.add('verified');
+        holdStatus.textContent = 'Verified';
+      }
+    },100);
+  }
+  function stopHold(){
+    if (holdTimer) clearInterval(holdTimer);
+    if (!isVerified) holdStatus.textContent = 'Not verified';
+  }
+  holdButton.addEventListener('mousedown', startHold);
+  holdButton.addEventListener('touchstart', startHold);
+  window.addEventListener('mouseup', stopHold);
+  window.addEventListener('touchend', stopHold);
+
+  // Signup submit
+  signupForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const pw = document.getElementById('suPass').value;
+    const confirm = document.getElementById('suConfirm').value;
+    if (!isVerified){ alert('Please complete the hold verification.'); return; }
+    if (pw !== confirm){ alert('Passwords do not match.'); return; }
+    alert(\"Congratulations — you're now a member of Rah-e-Haq!\");
+    signupPanel.classList.add('hidden');
+    // For demo we store to localStorage
+    localStorage.setItem('rah_member', document.getElementById('suEmail').value);
+  });
+
+  // Login submit (default creds)
+  document.getElementById('loginForm').addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const u = loginUser.value.trim();
+    const p = loginPass.value.trim();
+    if (u === 'shehroz' && p === '123'){
+      openDashboard(u);
+    } else {
+      alert('Invalid credentials. Use default: shehroz / 123 for preview.');
+    }
+  });
+
+  function openDashboard(username){
+    dashTitle.textContent = 'Dashboard — Welcome';
+    dashSub.textContent = 'Logged in as ' + username;
+    dashModal.classList.remove('hidden');
+  }
+  closeDash.addEventListener('click', ()=> dashModal.classList.add('hidden'));
+
+  // Donate modal
+  donateBtn.addEventListener('click', ()=> donateModal.classList.remove('hidden'));
+  closeDonate.addEventListener('click', ()=> donateModal.classList.add('hidden'));
+  cancelDonate.addEventListener('click', ()=> donateModal.classList.add('hidden'));
+  proceedDonate.addEventListener('click', ()=> {
+    // Check if any select chosen
+    let chosen = null;
+    paySelects.forEach(s => { if (s.value) chosen = {method:s.dataset.method, recipient:s.value}; });
+    if (!chosen) { alert('Please select a recipient for at least one method.'); return; }
+    alert('Thank you — please complete the transfer via your chosen app.\\nMethod: ' + chosen.method + '\\nRecipient: ' + chosen.recipient);
+    donateModal.classList.add('hidden');
+  });
+
+  // Collaboration
+  collabToggle.addEventListener('click', ()=> collabPanel.classList.remove('hidden'));
+  closeCollab.addEventListener('click', ()=> collabPanel.classList.add('hidden'));
+  cancelCollab.addEventListener('click', ()=> collabPanel.classList.add('hidden'));
+  collabForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const data = {org: document.getElementById('orgName').value, insta: document.getElementById('orgInsta').value, email: document.getElementById('orgEmail').value};
+    if (!data.org || !data.email){ alert('Please provide organization name and email.'); return; }
+    alert('Collaboration request submitted — we will contact you.');
+    collabPanel.classList.add('hidden');
+  });
+
+  // Feedback
+  submitFeedback.addEventListener('click', ()=>{
+    const val = feedbackBox.value.trim();
+    if (!val) { alert('Please write your suggestion first.'); return; }
+    alert('Thanks for the feedback! We appreciate it.');
+    feedbackBox.value = '';
+  });
+  clearFeedback.addEventListener('click', ()=> feedbackBox.value = '');
+
+  // Allow closing modals with Esc
+  window.addEventListener('keydown',(e)=>{
+    if (e.key === 'Escape'){
+      donateModal.classList.add('hidden');
+      collabPanel.classList.add('hidden');
+      dashModal.classList.add('hidden');
+    }
+  });
+
+  // For demo convenience: prefill login fields when role selected
+  roleSelect.addEventListener('change', ()=> {
+    if (roleSelect.value) {
+      loginUser.value = 'shehroz';
+      loginPass.value = '123';
+    } else { loginUser.value=''; loginPass.value=''; }
+  });
+
+</script>
+</body>
+</html>
